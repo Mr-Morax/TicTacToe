@@ -1,0 +1,279 @@
+body{
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #020617 100%);
+    position: relative;
+    overflow-x: hidden;
+}
+.title{
+    position: center;
+    padding-left: 17cm;
+    color: rgb(190, 210, 10);
+}
+
+.display{
+    display: flex;
+    height: 80vh;
+    width: auto;
+    /* background-color: red; */
+    margin-top: 60px;
+    
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    
+    
+}
+
+
+
+.spacer{
+    flex: 1; 
+    max-width: 250px; /* Same width as scoreboard to balance the sides */
+    
+}
+
+
+.tictactoe {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr); 
+    grid-template-rows: repeat(3, 1fr);    
+    
+    gap: 10px;
+    padding: 10px; /* Simplified padding for a square look */
+    height: 500px;
+    width: 500px;
+    /* background-color: pink; */
+    margin: 50px auto;
+    position: relative;
+}
+
+/* Ensure the boxes inside the grid look like squares */
+.tictactoe div {
+    border: 2px solid white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    font-weight: bold;
+    color: white;
+}
+
+/* Base styles for the lines */
+.v-line, .h-line {
+    position: absolute;
+    background-color: white;
+    border-radius: 10px;
+
+}
+
+.lines-container{
+    display: none;
+}
+
+/* Vertical Lines */
+.v-line {
+    width: 4px;
+    height: 100%; /* Doesn't touch the very edges */
+    top: 0%;
+}
+.l1 { left: 33.33%; } /* First vertical gap */
+.l2 { left: 65.66%; } /* Second vertical gap */
+
+/* Horizontal Lines */
+.h-line {
+    height: 4px;
+    width: 100%;
+    left: 0%;
+}
+.l3 { top: 32.33%; } /* First horizontal gap */
+.l4 { top: 63.66%; } /* Second horizontal gap */
+
+.box{
+     background: rgba(255, 255, 255, 0.1); /* Glass effect */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* The Pop-Out effect we created earlier */
+.box:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.box i{
+  position: fixed;
+}
+
+
+
+
+.cross, .circle{
+    display:none  ;
+}
+
+/* Scorebox Styling */
+.scoreboard {
+    width: 250px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    color: white;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    position: relative;
+    
+    
+}
+
+.scoreboard h2 {
+    color: #ffd700; /* Gold accent matching your header */
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.score-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border-left: 5px solid #fe2851; /* Red for Player 1 */
+}
+
+#p2-card {
+    border-left: 5px solid #38bdf8; /* Light blue for Player 2 */
+}
+
+.player-name {
+    font-weight: bold;
+}
+
+.score {
+    font-size: 1.5rem;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+#reset-btn {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #fe2851;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.link{
+    text-decoration: none;
+    color: inherit;
+}
+
+#reset-btn:hover {
+    background: #ff4d6d;
+    transform: scale(1.05);
+}
+
+
+/* Full screen overlay */
+.overlay {
+    display: none; /* Hidden until a win occurs */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.8); /* Deep dark blue */
+    backdrop-filter: blur(12px); /* Glassmorphism blur */
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Modal Content */
+.winner-content {
+    text-align: center;
+    padding: 50px;
+    border-radius: 30px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 0 50px rgba(254, 40, 81, 0.3);
+    
+    
+    position: relative;
+    transform: scale(0.8);
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Pulsing Neon Text */
+.neon-text {
+    font-size: 5rem;
+    color: #fff;
+    text-shadow: 
+        0 0 7px #fff,
+        0 0 10px #fff,
+        0 0 21px #fff,
+        0 0 42px #fe2851, 
+        0 0 82px #fe2851,
+        0 0 92px #fe2851;
+
+    
+
+    margin-bottom: 10px;
+    letter-spacing: 5px;
+}
+
+#winner-name {
+    color: #38bdf8; /* Cyan blue sub-text */
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* Play Again Button */
+.play-again-btn {
+    padding: 15px 40px;
+    background: transparent;
+    border: 2px solid #38bdf8;
+    color: #38bdf8;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+}
+
+.play-again-btn:hover {
+    background: #38bdf8;
+    color: #000;
+    box-shadow: 0 0 30px #38bdf8;
+    transform: translateY(-3px);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes popIn {
+    to { transform: scale(1); }
+}
